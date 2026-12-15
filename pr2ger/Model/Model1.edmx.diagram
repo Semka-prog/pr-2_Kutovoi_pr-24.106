@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="29c74a4d1a8d4a1b833529cb47ccf5f1" Name="Diagram1">
+        <EntityTypeShape EntityType="ProductionLogisticsModel.BillOfMaterials" Width="1.5" PointX="6" PointY="28.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Category" Width="1.5" PointX="1.5" PointY="29.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Customer" Width="1.5" PointX="1.5" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Department" Width="1.5" PointX="1.5" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Employee" Width="1.5" PointX="3.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Equipment" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.EquipmentUsageLog" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.MaintenanceSchedule" Width="1.5" PointX="3" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Material" Width="1.5" PointX="3.75" PointY="30.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Product" Width="1.5" PointX="1.5" PointY="24.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.ProductionOrder" Width="1.5" PointX="3.75" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.ProductionStage" Width="1.5" PointX="6" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.PurchaseOrder" Width="1.5" PointX="3.75" PointY="35.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.PurchaseOrderLine" Width="1.5" PointX="6" PointY="31.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.PurchaseReceipt" Width="1.5" PointX="8.25" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Qualification" Width="1.5" PointX="6" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.QualityDefect" Width="1.5" PointX="8.25" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Role" Width="1.5" PointX="3.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.StockBalance" Width="1.5" PointX="6" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Supplier" Width="1.5" PointX="1.5" PointY="35.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.SupplierMaterial" Width="1.5" PointX="9" PointY="31.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.TechOperation" Width="1.5" PointX="3.75" PointY="24.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.TechRoute" Width="1.5" PointX="1.5" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.UnitOfMeasure" Width="1.5" PointX="1.5" PointY="31.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.User" Width="1.5" PointX="6" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.Warehouse" Width="1.5" PointX="6" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProductionLogisticsModel.WorkLog" Width="1.5" PointX="11.25" PointY="6.25" IsExpanded="true" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__BillOfMat__Mater__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__BillOfMat__Produ__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Product__Categor__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Custo__2CF2ADDF" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Employee__Depart__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Respo__3A4CA8FD" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseR__Recei__19DFD96B" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__QualityDe__Inspe__40058253" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__User__EmployeeID__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__WorkLog__Employe__47A6A41B" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Equipment__Equip__4D5F7D71" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Maintenan__Equip__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Equip__3B40CD36" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Equipment__Stage__4C6B5938" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Material__UnitID__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseO__Mater__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__StockBala__Mater__245D67DE" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__SupplierM__Mater__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Product__UnitID__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__TechRoute__Produ__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Produ__367C1819" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Route__2DE6D218" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__Productio__Opera__37703C52" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__QualityDe__Stage__3F115E1A" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__WorkLog__StageID__46B27FE2" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseO__Purch__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseO__Suppl__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseR__LineI__18EBB532" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseR__Defec__1EA48E88" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__PurchaseR__Wareh__1AD3FDA4" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__StockBala__Wareh__236943A5" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__SupplierM__Suppl__02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.FK__TechOpera__Route__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.EmployeeQualification" ManuallyRouted="false" />
+        <AssociationConnector Association="ProductionLogisticsModel.UserRole" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,121 @@
+﻿<Window x:Class="pr2ger.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Контур  •  Производство и логистика" Width="1260" Height="790"
+ MinWidth="960" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F3F6FA"
+ FontFamily="Segoe UI" FontSize="14" Foreground="#162C44" Language="ru-RU"
+ UseLayoutRounding="True" Loaded="Start">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#E9EFF6"/><Setter Property="Foreground" Value="#24435E"/>
+   <Setter Property="Padding" Value="15,9"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,6,0"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border Name="Surface" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".78"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".44"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="9,7"/><Setter Property="BorderBrush" Value="#C9D5E1"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style TargetType="PasswordBox"><Setter Property="Padding" Value="9,7"/><Setter Property="BorderBrush" Value="#C9D5E1"/></Style>
+  <Style TargetType="ComboBox"><Setter Property="Padding" Value="8,6"/><Setter Property="MinHeight" Value="36"/></Style>
+  <Style TargetType="DataGridColumnHeader">
+   <Setter Property="Background" Value="#EDF2F8"/><Setter Property="Foreground" Value="#476079"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="12,11"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style TargetType="DataGridCell">
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell">
+    <Border Padding="12,7" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center"/></Border>
+   </ControlTemplate></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsSelected" Value="True">
+    <Setter Property="Background" Value="#D6F1EF"/><Setter Property="Foreground" Value="#075D5B"/>
+   </Trigger></Style.Triggers>
+  </Style>
+  <PathGeometry x:Key="Mark" Figures="M0,8 L16,0 32,8 16,16 Z M0,13 L14,20 14,35 0,28 Z M18,20 L32,13 32,28 18,35 Z"/>
+ </Window.Resources>
+ <Grid>
+  <Grid x:Name="Workspace" Visibility="Collapsed">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <DockPanel Background="#102A43">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="23,27,0,36">
+     <Path Data="{StaticResource Mark}" Fill="#50D7BE"/>
+     <TextBlock Text="Контур" FontWeight="Bold" Foreground="White" FontSize="24" Margin="11,0,0,0"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="16,10,12,20">
+     <Border Height="1" Background="#304C65" Margin="0,0,0,14"/>
+     <TextBlock Name="Who" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" Margin="5,0"/>
+     <TextBlock Name="RoleText" Foreground="#ADCBDA" FontSize="12" TextWrapping="Wrap" Margin="5,5,0,13"/>
+     <Button Content="Выйти из системы" Background="#203F59" Foreground="White" Click="Logout"/>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Menu" Margin="12,0,6,0"/></ScrollViewer>
+   </DockPanel>
+   <DockPanel Grid.Column="1" Margin="25,22,25,20">
+    <StackPanel DockPanel.Dock="Top">
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Content="Обновить  ·  F5" Click="Reload" VerticalAlignment="Center" Margin="0"/>
+      <TextBlock Name="Heading" FontWeight="Bold" FontSize="28"/>
+     </DockPanel>
+     <WrapPanel Name="Sections" Margin="0,16,0,10"/>
+     <UniformGrid Name="Metrics" Rows="1"/>
+     <TextBlock Name="Hint" Margin="0,6,0,15" Foreground="#56718B" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Border Background="White" CornerRadius="12" BorderBrush="#E0E7EE" BorderThickness="1" Padding="16">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,13">
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Name="Create" Content="＋ Добавить" Background="#007D73" Foreground="White" Click="AddClick"/>
+        <Button Name="Edit" Content="Изменить" Click="EditClick"/>
+        <Button Name="Remove" Content="Удалить" Foreground="#AF3944" Background="#FBEDEF" Click="DeleteClick" Margin="0"/>
+       </StackPanel>
+       <TextBlock Text="Поиск" Foreground="#526B82" VerticalAlignment="Center" Margin="0,0,9,0"/>
+       <ComboBox Name="Filter" DockPanel.Dock="Right" MaxWidth="175" Margin="8,0,10,0" SelectionChanged="Changed"/>
+       <TextBox Name="Search" MinWidth="65" ToolTip="Поиск по всем столбцам" TextChanged="Changed"/>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,13,0,0">
+       <TextBlock Name="CountLabel" Foreground="#56718B" VerticalAlignment="Center"/>
+       <WrapPanel Name="Actions" HorizontalAlignment="Right"/>
+      </DockPanel>
+      <Grid>
+       <DataGrid Name="Rows" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+        SelectionMode="Single" SelectionUnit="FullRow" IsReadOnly="True" BorderThickness="0" Background="White"
+        RowBackground="White" AlternatingRowBackground="#F7F9FC" HeadersVisibility="Column" GridLinesVisibility="None"
+        RowHeight="42" Foreground="#19354C" SelectionChanged="SelectRow" MouseDoubleClick="DoubleClick"/>
+       <TextBlock Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="17" Foreground="#6C8296" IsHitTestVisible="False"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+   </DockPanel>
+  </Grid>
+  <Grid Name="Gate" Background="#102A43">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="25">
+    <Path Data="{StaticResource Mark}" Fill="#50D7BE" Stretch="Uniform" Width="62" Height="68" HorizontalAlignment="Left"/>
+    <TextBlock Text="Контур" FontSize="54" Foreground="White" FontWeight="Bold" Margin="0,10,0,5"/>
+    <TextBlock Text="Производство и логистика" FontSize="23" Foreground="#B6D6E4"/>
+    <Border Height="3" Background="#50D7BE" Width="62" HorizontalAlignment="Left" Margin="0,28,0,24"/>
+    <TextBlock Text="Заказы   /   Поставки   /   Качество" Foreground="#C3DCE9" FontSize="16"/>
+   </StackPanel>
+   <Border Grid.Column="1" Width="405" VerticalAlignment="Center" HorizontalAlignment="Center" Background="White" CornerRadius="18" Padding="34">
+    <StackPanel>
+     <TextBlock Name="LoginHeader" Text="Подключение…" FontSize="25" FontWeight="Bold"/>
+     <TextBlock Name="LoginHelp" TextWrapping="Wrap" Margin="0,10,0,18" Foreground="#526B82"/>
+     <TextBlock Text="Логин"/><TextBox Name="LoginBox" Margin="0,5,0,13" MaxLength="64"/>
+     <TextBlock Text="Пароль"/><PasswordBox Name="Password" Margin="0,5,0,13" MaxLength="128"/>
+     <StackPanel Name="ConfirmBlock"><TextBlock Text="Повторите пароль"/><PasswordBox Name="Confirm" Margin="0,5,0,10" MaxLength="128"/></StackPanel>
+     <TextBlock Name="LoginError" Foreground="#AE3545" TextWrapping="Wrap" Margin="0,0,0,10"/>
+     <Button Name="Enter" Content="Войти" FontSize="16" Background="#007D73" Foreground="White" Padding="16,12" Margin="0" IsDefault="True" Click="SignIn" IsEnabled="False"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>
